@@ -1,0 +1,37 @@
+all:
+  children:
+    balancers:
+      hosts:
+        pg-hap1:
+          ansible_host: 192.168.70.70
+          vrrp_role: "master"
+          vrrp_net_addr: 192.168.70.70
+          cluster_net_addr: 10.10.60.70
+        pg-hap2:
+          ansible_host: 192.168.70.71
+          vrrp_role: "slave"
+          vrrp_net_addr: 192.168.70.71
+          cluster_net_addr: 10.10.60.71
+
+    postgres:
+      hosts:
+        pg-node1:
+          ansible_host: 192.168.70.72
+          cluster_net_addr: 10.10.60.72
+        pg-node2:
+          ansible_host: 192.168.70.73
+          cluster_net_addr: 10.10.60.73
+        pg-node3:
+          ansible_host: 192.168.70.74
+          cluster_net_addr: 10.10.60.74
+
+    archivers:
+      hosts:
+        pg-pitr:
+          ansible_host: 192.168.70.75
+          cluster_net_addr: 10.10.60.75
+        
+  vars:
+    ansible_user: deploy
+    ansible_connection: ssh
+    ansible_python_interpreter: /usr/bin/python3.12

@@ -1,0 +1,4 @@
+# Для репликации
+{{ cluster_net_addr }}:5432:*:replicator:{{ replicator_password }}
+# Для суперпользователя
+{{ cluster_net_addr }}:5432:*:postgres:{{ superuser_password }}

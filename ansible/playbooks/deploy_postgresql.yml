@@ -1,0 +1,31 @@
+- name: Provision PG nodes
+  hosts: postgres
+  become: true
+  vars:
+     etcd_version: latest
+     postgresql_major_version: 18
+     cluster_net: "10.10.60.0/24"
+  roles:
+        #- role: etcd
+        #- role: postgresql
+         - role: patroni
+  vars_files:
+    - group_vars/all/vault     
+
+- name: Provision WAL-Archive 
+  hosts: postgres, archivers
+  become: true
+  roles:
+        #- role: wal-archive 
+
+- name: Provision HA nodes
+  hosts: balancers
+  become: true
+  vars:
+    vip: 192.168.70.20
+    ha_proxy_postgres_port_rw: 5000
+    ha_proxy_postgres_port_ro: 5001
+  roles:
+      #  - role: haproxy
+      #  - role: keepalived  
+       

@@ -1,0 +1,4 @@
+data/
+*.lock.hcl
+credentials.auto.tfvars
+*.tfstate
