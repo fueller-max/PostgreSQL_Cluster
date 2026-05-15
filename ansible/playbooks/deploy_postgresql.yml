@@ -6,9 +6,9 @@
      postgresql_major_version: 18
      cluster_net: "10.10.60.0/24"
   roles:
-        #- role: etcd
-        #- role: postgresql
-         - role: patroni
+        - role: etcd
+        - role: postgresql
+        - role: patroni
   vars_files:
     - group_vars/all/vault     
 
@@ -16,7 +16,7 @@
   hosts: postgres, archivers
   become: true
   roles:
-        #- role: wal-archive 
+        - role: wal-archive 
 
 - name: Provision HA nodes
   hosts: balancers
@@ -26,6 +26,6 @@
     ha_proxy_postgres_port_rw: 5000
     ha_proxy_postgres_port_ro: 5001
   roles:
-      #  - role: haproxy
-      #  - role: keepalived  
+        - role: haproxy
+        - role: keepalived  
        
